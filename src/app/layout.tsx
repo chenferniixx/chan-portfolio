@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <link
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
@@ -31,8 +31,12 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${manrope.variable} bg-background-light dark:bg-background-dark text-[#111418] dark:text-white transition-colors duration-300`}
+        className={`${manrope.variable} bg-background-light dark:bg-background-dark text-[#111418] dark:text-white antialiased`}
+        style={{ colorScheme: "dark" }}
       >
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         {children}
       </body>
     </html>

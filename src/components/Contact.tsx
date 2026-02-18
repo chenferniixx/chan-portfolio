@@ -1,21 +1,12 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useState } from "react";
+import { CONTACT_SUBJECT_OPTIONS } from "@/constants/site";
 
 export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
-
-  const subjectOptions = useMemo(
-    () => [
-      "Portfolio feedback",
-      "Job opportunity",
-      "Collaboration",
-      "Just saying hi!",
-    ],
-    [],
-  );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,9 +60,9 @@ export default function Contact() {
   }
 
   return (
-    <section className="grid grid-cols-1 md:grid-cols-2 gap-4" id="contact">
+    <section className="grid grid-cols-1 md:grid-cols-2 gap-4" id="contact" aria-labelledby="contact-heading">
       <div className="bg-white dark:bg-[#1a242f] border border-[#e5e7eb] dark:border-[#283039] rounded-xl p-8 space-y-6">
-        <h2 className="text-4xl font-extrabold leading-tight">
+        <h2 id="contact-heading" className="text-4xl font-extrabold leading-tight">
           Let&apos;s build
           <br />
           <span className="text-primary">something great</span> together.
@@ -109,11 +100,12 @@ export default function Contact() {
         <form className="space-y-4" onSubmit={handleSubmit}>
           {/* Honeypot field (hidden) */}
           <div className="hidden" aria-hidden="true">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
+            <label htmlFor="contact-company" className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
               Company
             </label>
             <input
-              className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary outline-none"
+              id="contact-company"
+              className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               name="company"
               tabIndex={-1}
               autoComplete="off"
@@ -123,12 +115,13 @@ export default function Contact() {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
+              <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
                 Name
               </label>
               <input
-                className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary outline-none"
-                placeholder="John Doe"
+                id="contact-name"
+                className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                placeholder="John Doe…"
                 type="text"
                 name="name"
                 autoComplete="name"
@@ -136,12 +129,13 @@ export default function Contact() {
               />
             </div>
             <div className="space-y-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
+              <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
                 Email
               </label>
               <input
-                className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary outline-none"
-                placeholder="john@example.com"
+                id="contact-email"
+                className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                placeholder="john@example.com…"
                 type="email"
                 name="email"
                 autoComplete="email"
@@ -150,16 +144,17 @@ export default function Contact() {
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
+            <label htmlFor="contact-subject" className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
               Subject
             </label>
             <select
-              className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary outline-none"
+              id="contact-subject"
+              className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               name="subject"
-              defaultValue={subjectOptions[0]}
+              defaultValue={CONTACT_SUBJECT_OPTIONS[0]}
               required
             >
-              {subjectOptions.map((option) => (
+              {CONTACT_SUBJECT_OPTIONS.map((option) => (
                 <option key={option} value={option}>
                   {option}
                 </option>
@@ -167,20 +162,25 @@ export default function Contact() {
             </select>
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
+            <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
               Message
             </label>
             <textarea
-              className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary outline-none"
-              placeholder="How can I help you?"
+              id="contact-message"
+              className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              placeholder="How can I help you?…"
               rows={4}
               name="message"
               required
-            ></textarea>
+            />
           </div>
 
           {submitError ? (
-            <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3">
+            <div
+              className="rounded-lg border border-red-500/30 bg-red-500/10 p-3"
+              role="alert"
+              aria-live="polite"
+            >
               <p className="text-sm text-red-200 dark:text-red-200">
                 {submitError}
               </p>
@@ -188,7 +188,11 @@ export default function Contact() {
           ) : null}
 
           {isSubmitted ? (
-            <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3">
+            <div
+              className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3"
+              role="status"
+              aria-live="polite"
+            >
               <p className="text-sm text-emerald-200 dark:text-emerald-200">
                 Message sent successfully. Thank you!
               </p>
@@ -196,12 +200,12 @@ export default function Contact() {
           ) : null}
 
           <button
-            className="w-full bg-primary text-white font-bold py-3 rounded-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full bg-primary text-white font-bold py-3 rounded-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             type="submit"
             disabled={isSubmitting}
           >
-            <span>{isSubmitting ? "SENDING..." : "SEND MESSAGE"}</span>
-            <span className="material-symbols-outlined text-sm!">send</span>
+            <span>{isSubmitting ? "Sending…" : "Send message"}</span>
+            <span className="material-symbols-outlined text-sm!" aria-hidden>send</span>
           </button>
         </form>
       </div>
