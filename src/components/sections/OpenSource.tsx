@@ -37,7 +37,7 @@ export default function OpenSource() {
   return (
     <section className="mx-auto max-w-[1200px] px-6 py-24" aria-labelledby="oss-heading">
       <Reveal>
-        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-linear-to-br from-[#0d1020] to-[#080a12] p-8 md:p-16">
+        <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-linear-to-br from-surface-raised to-surface-deep p-8 md:p-16">
           <div className="oss-glow" aria-hidden />
           <div className="relative grid items-center gap-12 md:grid-cols-2">
             <div>

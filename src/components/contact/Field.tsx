@@ -8,7 +8,7 @@ type FieldProps = { id: string; label: string; children: ReactNode };
 export default function Field({ id, label, children }: FieldProps) {
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="text-xs font-bold uppercase tracking-wider text-[#9dabb9]">
+      <label htmlFor={id} className="text-xs font-bold uppercase tracking-wider text-muted">
         {label}
       </label>
       {children}

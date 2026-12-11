@@ -1,7 +1,7 @@
 import ContactForm from "@/components/contact/ContactForm";
 import ContactInfo from "@/components/contact/ContactInfo";
 
-const CARD = "rounded-3xl border border-white/10 bg-[#0b0d18] p-8 md:p-10";
+const CARD = "rounded-3xl border border-white/10 bg-surface p-8 md:p-10";
 
 export default function Contact() {
   return (

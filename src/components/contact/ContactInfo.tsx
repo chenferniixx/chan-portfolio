@@ -14,7 +14,7 @@ export default function ContactInfo() {
             <span className="material-symbols-outlined" aria-hidden>{row.icon}</span>
           </div>
           <div>
-            <p className="text-xs font-bold uppercase text-[#9dabb9]">{row.label}</p>
+            <p className="text-xs font-bold uppercase text-muted">{row.label}</p>
             <p className="text-sm font-bold">{row.value}</p>
           </div>
         </li>

@@ -22,7 +22,7 @@ export default function Stats({ githubProjects, contributions }: StatsProps) {
     <section className="mx-auto max-w-[1200px] px-6 py-24" aria-label="Numbers">
       <div className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-3">
         {items.map((s, i) => (
-          <Reveal key={s.label} delay={i * 120} className="bg-[#080a12]">
+          <Reveal key={s.label} delay={i * 120} className="bg-surface-deep">
             <div className="p-10 text-center">
               <p className="gradient-text text-6xl font-extrabold tracking-tight md:text-7xl">{s.node}</p>
               <p className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-white/50">{s.label}</p>

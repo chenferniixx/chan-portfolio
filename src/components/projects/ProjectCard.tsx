@@ -30,7 +30,7 @@ export default function ProjectCard({ project, index, isLast }: ProjectCardProps
   return (
     <div ref={wrap} className="stack-wrap" role="listitem" data-last={isLast}>
       <article
-        className="stack-card sticky overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b0d18]"
+        className="stack-card sticky overflow-hidden rounded-[2rem] border border-white/10 bg-surface"
         style={{ top: `${5 + index * 1.25}rem` }}
       >
         <div className="grid md:grid-cols-[1.1fr_1fr]">
@@ -66,7 +66,7 @@ export default function ProjectCard({ project, index, isLast }: ProjectCardProps
           </div>
 
           <div
-            className="tilt-stage relative min-h-72 bg-linear-to-br from-primary/20 via-transparent to-[#6ec1ff]/25 p-6 md:p-10"
+            className="tilt-stage relative min-h-72 bg-linear-to-br from-primary/20 via-transparent to-aqua/25 p-6 md:p-10"
             onPointerMove={onMove}
             onPointerLeave={onLeave}
           >

@@ -2,19 +2,20 @@
 
 @theme {
   --color-primary: #f48fc7;
-  --color-background-light: #f6f7f8;
-  --color-background-dark: #101922;
+  --color-aqua: #6ec1ff;
+  --color-lavender: #c9a8ff;
+  --color-ink: #06070d;
+  --color-surface: #0b0d18;
+  --color-surface-deep: #080a12;
+  --color-surface-raised: #0d1020;
+  --color-muted: #9dabb9;
   --font-display: "Manrope", sans-serif;
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-full: 9999px;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background: #06070d;
+    background: var(--color-ink);
   }
   body {
     font-family: var(--font-display);
@@ -50,14 +51,6 @@
 }
 
 @layer utilities {
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
   .skip-link {
     position: absolute;
     width: 1px;

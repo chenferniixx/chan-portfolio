@@ -4,14 +4,14 @@ export default function Footer() {
   return (
     <footer className="max-w-[1200px] mx-auto px-6 py-12 border-t border-white/10 mt-12">
       <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-        <p className="text-sm text-[#9dabb9]">
+        <p className="text-sm text-muted">
           © 2026 Chan.Dev — Open source, built with Next.js.
         </p>
         <div className="flex gap-6">
           {SOCIAL_LINKS.map((link) => (
             <a
               key={link.href}
-              className="text-[#9dabb9] hover:text-primary transition-colors font-bold text-xs uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded"
+              className="text-muted hover:text-primary transition-colors font-bold text-xs uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded"
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"

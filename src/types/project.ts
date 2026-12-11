@@ -4,7 +4,7 @@ export type Project = {
   year: string;
   description: string;
   tags: string[];
-  /** Path under /public or full URL. Use /images/projects/<slug>.png after running capture script. */
+  /** Path under /public (e.g. /images/projects/<slug>.png) or a full URL. */
   image: string;
   alt: string;
   /** Live demo URL; "View Case Study" opens this. */
