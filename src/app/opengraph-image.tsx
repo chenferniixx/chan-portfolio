@@ -15,11 +15,11 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 90,
-          background: "radial-gradient(circle at 20% 20%, #123a6b 0%, #05070a 60%)",
+          background: "radial-gradient(circle at 20% 20%, #1e3a6e 0%, #06070d 60%)",
           color: "white",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 8, color: "#5eb0ff", display: "flex" }}>CHAN.DEV · AVAILABLE FOR WORK</div>
+        <div style={{ fontSize: 28, letterSpacing: 8, color: "#ff9fd2", display: "flex" }}>CHAN.DEV · AVAILABLE FOR WORK</div>
         <div style={{ fontSize: 108, fontWeight: 800, lineHeight: 1.05, marginTop: 28, display: "flex", flexWrap: "wrap" }}>
           I build interfaces people remember.
         </div>

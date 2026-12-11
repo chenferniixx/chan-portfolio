@@ -1,13 +1,13 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Statement from "@/components/Statement";
-import Stats from "@/components/Stats";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import OpenSource from "@/components/OpenSource";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import ScrollProgress from "@/components/ScrollProgress";
+import Header from "@/components/layout/Header";
+import Hero from "@/components/sections/Hero";
+import Statement from "@/components/sections/Statement";
+import Stats from "@/components/sections/Stats";
+import Projects from "@/components/sections/Projects";
+import Skills from "@/components/sections/Skills";
+import OpenSource from "@/components/sections/OpenSource";
+import Contact from "@/components/sections/Contact";
+import Footer from "@/components/layout/Footer";
+import ScrollProgress from "@/components/layout/ScrollProgress";
 import { fetchGitHubStats } from "@/lib/github";
 
 export default async function Home() {

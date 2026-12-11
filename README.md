@@ -1,66 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chan Boonpituck — Portfolio
 
-## Getting Started
+Scroll-driven personal portfolio built with **Next.js 16**, **React 19**, **TypeScript** and **Tailwind CSS 4**.
+No animation library: every effect is plain CSS driven by a ~40-line scroll hook.
 
-First, run the development server:
+## Highlights
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Pinned hero** with parallax orbs, cursor spotlight and staggered word reveal
+- **Scroll-lit statement** — words light up one by one as you scroll (Apple-style)
+- **Stacked project cards** that shrink and dim as the next one slides over, with pointer tilt
+- **Live GitHub stats** (repos, contributions) fetched server-side with 1h revalidation
+- **Contact form** via a Route Handler + SendGrid, with honeypot and rate limiting
+- Accessible by default: skip link, focus rings, semantic landmarks, `prefers-reduced-motion` support
+- Auto-generated Open Graph image for link previews
+
+## How the scroll effects work
+
+`src/hooks/useScrollVar.ts` writes scroll progress (0 → 1) to a `--p` CSS variable on an element.
+Everything visual is then `calc()` in `globals.css` — so React never re-renders while scrolling.
+
+## Project structure
+
+```
+src/
+├─ app/                 Next.js routes (page, layout, OG image, /api/contact)
+├─ components/
+│  ├─ layout/           Header, Footer, ScrollProgress
+│  ├─ sections/         One file per page section (Hero, Statement, Stats, Projects, Skills, OpenSource, Contact)
+│  ├─ projects/         ProjectCard
+│  ├─ contact/          ContactForm, ContactInfo, Field
+│  └─ ui/               Reusable primitives (Reveal, CountUp, Marquee)
+├─ constants/           Content & config (site info, nav, projects, skills)
+├─ hooks/               useScrollVar, useContactForm
+├─ lib/                 github.ts (stats fetcher), cssVars.ts
+└─ types/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To make it yours, edit the content in `src/constants/` — no component changes needed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-## Contact form (SendGrid)
-
-This project sends contact-form messages via a Next.js Route Handler at `src/app/api/contact/route.ts` using SendGrid.
-
-### 1) Create a SendGrid account (free tier)
-
-- Create an API key in SendGrid
-- Verify a Sender Identity (Single Sender) or set up Domain Authentication
-
-### 2) Set environment variables
-
-Create a `.env.local` file in the project root (do **not** commit it) and set:
-
-- `SENDGRID_API_KEY`: your SendGrid API key
-- `CONTACT_TO_EMAIL`: the inbox you want to receive messages at (your email)
-- `CONTACT_FROM_EMAIL`: a verified sender email in SendGrid (must be verified)
-
-Example:
+## Getting started
 
 ```bash
-SENDGRID_API_KEY=SG_xxxxx
-CONTACT_TO_EMAIL=you@example.com
-CONTACT_FROM_EMAIL=verified-sender@your-domain.com
-```
-
-### 3) Run locally
-
-```bash
+git clone https://github.com/chenferniixx/chan-portfolio.git
+cd chan-portfolio
+npm install
+cp .env.example .env.local   # fill in values (the site runs without them; only the contact form needs SendGrid)
 npm run dev
 ```
 
+Open <http://localhost:3000>.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command         | What it does               |
+| --------------- | -------------------------- |
+| `npm run dev`   | Start the dev server       |
+| `npm run build` | Production build           |
+| `npm run start` | Serve the production build |
+| `npm run lint`  | ESLint                     |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact form setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create a SendGrid API key and verify a Sender Identity.
+2. Set `SENDGRID_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (see `.env.example`).
+3. On Vercel, add the same variables under *Settings → Environment Variables*.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Released under the [MIT License](LICENSE) — fork it, learn from it, make it yours. A star or shout-out is appreciated.

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Manrope, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -12,16 +12,18 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const TITLE = "Chan Boonpituck — Frontend Developer";
 const DESC = "I build interfaces people remember. Fast, accessible, pixel-perfect web products with React, Next.js and TypeScript. Available for work.";
 
+const serif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-serif",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESC,
   openGraph: { title: TITLE, description: DESC, type: "website", siteName: "CHAN.DEV" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
-  other: {
-    "google-font-material-symbols":
-      "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap",
-  },
 };
 
 export default function RootLayout({
@@ -38,7 +40,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${manrope.variable} bg-[#05070a] text-white antialiased overflow-x-clip`}
+        className={`${manrope.variable} ${serif.variable} bg-[#06070d] text-white antialiased overflow-x-clip`}
         style={{ colorScheme: "dark" }}
       >
         <a href="#main-content" className="skip-link">

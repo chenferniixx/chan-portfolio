@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #137fec;
+  --color-primary: #f48fc7;
   --color-background-light: #f6f7f8;
   --color-background-dark: #101922;
   --font-display: "Manrope", sans-serif;
@@ -14,7 +14,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background: #05070a;
+    background: #06070d;
   }
   body {
     font-family: var(--font-display);
@@ -58,18 +58,6 @@
     scrollbar-width: none;
   }
 
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
-
   .skip-link {
     position: absolute;
     width: 1px;
@@ -106,7 +94,7 @@
 /* ───────────── Scroll-driven effects ───────────── */
 
 .gradient-text {
-  background: linear-gradient(100deg, #5eb0ff 0%, #22d3ee 45%, #a78bfa 100%);
+  background: linear-gradient(100deg, #ff9fd2 0%, #c9a8ff 50%, #78c8ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -132,7 +120,7 @@
 /* Hero */
 .hero { --p: 0; --mx: 50%; --my: 40%; }
 .hero-spotlight {
-  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(19, 127, 236, 0.22), transparent 70%);
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(244, 143, 199, 0.18), transparent 70%);
 }
 .hero-orb {
   position: absolute;
@@ -143,12 +131,12 @@
 }
 .hero-orb-a {
   width: 38rem; height: 38rem; left: -10rem; top: -8rem;
-  background: #137fec;
+  background: #f48fc7;
   transform: translate3d(calc(var(--p) * 18rem), calc(var(--p) * 22rem), 0) scale(calc(1 + var(--p)));
 }
 .hero-orb-b {
   width: 32rem; height: 32rem; right: -8rem; bottom: -6rem;
-  background: #7c3aed;
+  background: #5aaeff;
   transform: translate3d(calc(var(--p) * -16rem), calc(var(--p) * -20rem), 0) scale(calc(1 + var(--p) * 0.8));
 }
 .grid-fade {
@@ -207,7 +195,7 @@
 
 .oss-glow {
   position: absolute; inset: -40% -10% auto auto; width: 40rem; height: 40rem; border-radius: 9999px;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.35), transparent 65%); filter: blur(40px);
+  background: radial-gradient(circle, rgba(110, 185, 255, 0.35), transparent 65%); filter: blur(40px);
 }
 
 @media (prefers-reduced-motion: reduce) {
