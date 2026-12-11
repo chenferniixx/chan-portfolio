@@ -9,7 +9,7 @@ No animation library: every effect is plain CSS driven by a ~40-line scroll hook
 - **Scroll-lit statement** — words light up one by one as you scroll (Apple-style)
 - **Stacked project cards** that shrink and dim as the next one slides over, with pointer tilt
 - **Playable mini-game** — a canvas space shooter where the enemies are my tech stack (no game engine)
-- **Live GitHub stats** (repos, contributions) fetched server-side with 1h revalidation
+- **Enterprise work list** — the 8 production systems I built the frontend for
 - **Contact form** via a Route Handler + SendGrid, with honeypot and rate limiting
 - Accessible by default: skip link, focus rings, semantic landmarks, `prefers-reduced-motion` support
 - Auto-generated Open Graph image for link previews
@@ -26,14 +26,14 @@ src/
 ├─ app/                 Next.js routes (page, layout, OG image, /api/contact)
 ├─ components/
 │  ├─ layout/           Header, Footer, ScrollProgress
-│  ├─ sections/         One file per page section (Hero, Statement, Stats, Projects, Skills, Game, OpenSource, Contact)
+│  ├─ sections/         One file per page section (Hero, Statement, Stats, Work, Projects, Skills, Game, OpenSource, Contact)
 │  ├─ projects/         ProjectCard
 │  ├─ contact/          ContactForm, ContactInfo, Field
 │  ├─ game/             ArcadeGame, GameOverlay, SkillCollection (UI around the canvas game)
 │  └─ ui/               Reusable primitives (Reveal, CountUp, Marquee)
 ├─ constants/           Content & config (site info, nav, projects, skills)
 ├─ hooks/               useScrollVar, useContactForm
-├─ lib/                 github.ts (stats fetcher), cssVars.ts, game/ (canvas shooter engine, framework-agnostic)
+├─ lib/                 cssVars.ts, game/ (canvas shooter engine, framework-agnostic)
 └─ types/
 ```
 

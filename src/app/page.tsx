@@ -2,6 +2,7 @@ import Header from "@/components/layout/Header";
 import Hero from "@/components/sections/Hero";
 import Statement from "@/components/sections/Statement";
 import Stats from "@/components/sections/Stats";
+import Work from "@/components/sections/Work";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
 import Game from "@/components/sections/Game";
@@ -9,11 +10,8 @@ import OpenSource from "@/components/sections/OpenSource";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/layout/ScrollProgress";
-import { fetchGitHubStats } from "@/lib/github";
 
-export default async function Home() {
-  const githubStats = await fetchGitHubStats();
-
+export default function Home() {
   return (
     <>
       <ScrollProgress />
@@ -22,10 +20,8 @@ export default async function Home() {
         <div id="top" />
         <Hero />
         <Statement />
-        <Stats
-          githubProjects={githubStats?.publicRepos}
-          contributions={githubStats?.totalContributions}
-        />
+        <Stats />
+        <Work />
         <Projects />
         <Skills />
         <Game />
