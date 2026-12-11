@@ -12,6 +12,10 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    background: #05070a;
+  }
   body {
     font-family: var(--font-display);
   }
@@ -97,4 +101,119 @@
     outline: 2px solid white;
     outline-offset: 2px;
   }
+}
+
+/* ───────────── Scroll-driven effects ───────────── */
+
+.gradient-text {
+  background: linear-gradient(100deg, #5eb0ff 0%, #22d3ee 45%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reveal on enter */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.98);
+  filter: blur(8px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal[data-in="true"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+@media (scripting: none) {
+  .reveal { opacity: 1; transform: none; filter: none; }
+}
+
+/* Hero */
+.hero { --p: 0; --mx: 50%; --my: 40%; }
+.hero-spotlight {
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(19, 127, 236, 0.22), transparent 70%);
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.hero-orb-a {
+  width: 38rem; height: 38rem; left: -10rem; top: -8rem;
+  background: #137fec;
+  transform: translate3d(calc(var(--p) * 18rem), calc(var(--p) * 22rem), 0) scale(calc(1 + var(--p)));
+}
+.hero-orb-b {
+  width: 32rem; height: 32rem; right: -8rem; bottom: -6rem;
+  background: #7c3aed;
+  transform: translate3d(calc(var(--p) * -16rem), calc(var(--p) * -20rem), 0) scale(calc(1 + var(--p) * 0.8));
+}
+.grid-fade {
+  background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 70%);
+  transform: perspective(700px) rotateX(calc(var(--p) * 40deg)) scale(calc(1 + var(--p) * 0.6));
+}
+.hero-content {
+  opacity: calc(1 - var(--p) * 1.6);
+  transform: translateY(calc(var(--p) * -80px)) scale(calc(1 - var(--p) * 0.12));
+  filter: blur(calc(var(--p) * 10px));
+  will-change: transform, opacity;
+}
+.hero-hint { opacity: calc(1 - var(--p) * 6); }
+.hero-in, .hero-word > span {
+  animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.hero-word { overflow: hidden; vertical-align: top; }
+.hero-word > span { display: inline-block; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(60%); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* Statement: words light up with scroll progress */
+.stmt-word {
+  opacity: clamp(0.14, calc(var(--p, 0) * (var(--n) + 6) - var(--i)), 1);
+  transition: opacity 0.15s linear;
+}
+
+/* Project stack */
+.stack-wrap { --p: 0; min-height: 90vh; padding-bottom: 2.5rem; }
+.stack-card {
+  transform: scale(calc(1 - var(--p) * 0.07));
+  filter: brightness(calc(1 - var(--p) * 0.55));
+  transform-origin: 50% 0;
+  will-change: transform;
+  box-shadow: 0 -30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+.stack-wrap[data-last="true"] .stack-card { transform: none; filter: none; }
+.tilt-stage { perspective: 900px; }
+.tilt-item {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+/* Skills marquee */
+.marquee { display: flex; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee[data-reverse="true"] .marquee-track { animation-direction: reverse; animation-duration: 55s; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.oss-glow {
+  position: absolute; inset: -40% -10% auto auto; width: 40rem; height: 40rem; border-radius: 9999px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.35), transparent 65%); filter: blur(40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .stmt-word { opacity: 1; }
+  .reveal { opacity: 1; transform: none; filter: none; }
+  .marquee-track { animation: none; }
+  .hero-content, .stack-card { transform: none; filter: none; opacity: 1; }
 }

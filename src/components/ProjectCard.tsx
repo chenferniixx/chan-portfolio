@@ -1,60 +1,87 @@
 "use client";
 
 import Image from "next/image";
+import { useRef, type PointerEvent } from "react";
+import { useScrollVar } from "@/hooks/useScrollVar";
 import type { Project } from "@/types/project";
 
-type ProjectCardProps = { project: Project };
+type ProjectCardProps = { project: Project; index: number; isLast: boolean };
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+/**
+ * Cards pin to the top and the next one slides over them,
+ * while the covered card shrinks and dims (--p drives it, see globals.css).
+ */
+export default function ProjectCard({ project, index, isLast }: ProjectCardProps) {
+  const wrap = useRef<HTMLDivElement>(null);
+  useScrollVar(wrap, "exit");
+
+  function onMove(e: PointerEvent<HTMLDivElement>) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    e.currentTarget.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+    e.currentTarget.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+  }
+  function onLeave(e: PointerEvent<HTMLDivElement>) {
+    e.currentTarget.style.setProperty("--rx", "0deg");
+    e.currentTarget.style.setProperty("--ry", "0deg");
+  }
+
   return (
-    <article
-      className="min-w-[320px] md:min-w-[450px] bg-white dark:bg-[#1a242f] border border-[#e5e7eb] dark:border-[#283039] rounded-xl overflow-hidden flex flex-col group"
-      role="listitem"
-    >
-      <div className="h-64 bg-[#283039] overflow-hidden relative">
-        <Image
-          src={project.image}
-          alt={project.alt}
-          fill
-          sizes="(max-width: 768px) 320px, 450px"
-          className="object-cover"
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-          }}
-        />
-        <div className="w-full h-full bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px] absolute inset-0">
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-white text-black text-sm font-bold px-6 py-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 hover:bg-white/90"
-            aria-label={`Open ${project.title} (opens in new tab)`}
-          >
-            View Case Study
-          </a>
-        </div>
-      </div>
-      <div className="p-6 min-w-0">
-        <div className="flex justify-between items-start mb-2">
-          <h3 className="text-xl font-extrabold">{project.title}</h3>
-          <span className="text-[10px] font-bold bg-primary/10 text-primary px-2 py-1 rounded tabular-nums">
-            {project.year}
-          </span>
-        </div>
-        <p className="text-[#4a5568] dark:text-[#9dabb9] text-sm mb-4">
-          {project.description}
-        </p>
-        <div className="flex gap-2 flex-wrap">
-          {project.tags.map((tag, index) => (
-            <span
-              key={`${project.id}-${tag}-${index}`}
-              className="text-[10px] px-2 py-1 bg-[#f0f4f8] dark:bg-[#283039] rounded text-primary font-bold"
+    <div ref={wrap} className="stack-wrap" role="listitem" data-last={isLast}>
+      <article
+        className="stack-card sticky overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b1017]"
+        style={{ top: `${5 + index * 1.25}rem` }}
+      >
+        <div className="grid md:grid-cols-[1.1fr_1fr]">
+          <div className="flex flex-col justify-between gap-10 p-8 md:p-12">
+            <div>
+              <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white/50">
+                <span className="tabular-nums text-primary">0{index + 1}</span>
+                <span className="h-px w-8 bg-white/20" />
+                <span>{project.year}</span>
+              </div>
+              <h3 className="mt-5 text-4xl font-extrabold tracking-tight md:text-5xl">{project.title}</h3>
+              <p className="mt-4 max-w-md text-white/60">{project.description}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <li key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-bold text-white/80">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition hover:scale-[1.04]"
+              aria-label={`Open ${project.title} live demo (opens in new tab)`}
             >
-              {tag}
-            </span>
-          ))}
+              Live demo
+              <span className="material-symbols-outlined text-base! transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden>
+                north_east
+              </span>
+            </a>
+          </div>
+
+          <div
+            className="tilt-stage relative min-h-72 bg-linear-to-br from-primary/20 via-transparent to-violet-500/20 p-6 md:p-10"
+            onPointerMove={onMove}
+            onPointerLeave={onLeave}
+          >
+            <div className="tilt-item relative h-full min-h-64 overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/60">
+              <Image
+                src={project.image}
+                alt={project.alt}
+                fill
+                sizes="(max-width: 768px) 90vw, 520px"
+                className="object-cover object-top"
+              />
+            </div>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
   );
 }

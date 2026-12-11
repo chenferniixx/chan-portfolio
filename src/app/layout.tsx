@@ -8,9 +8,16 @@ const manrope = Manrope({
   variable: "--font-display",
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const TITLE = "Chan Boonpituck — Frontend Developer";
+const DESC = "I build interfaces people remember. Fast, accessible, pixel-perfect web products with React, Next.js and TypeScript. Available for work.";
+
 export const metadata: Metadata = {
-  title: "Chan Boonpituck - Frontend Developer Portfolio",
-  description: "Frontend Architect crafting high-performance digital products",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESC,
+  openGraph: { title: TITLE, description: DESC, type: "website", siteName: "CHAN.DEV" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC },
   other: {
     "google-font-material-symbols":
       "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap",
@@ -31,7 +38,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${manrope.variable} bg-background-light dark:bg-background-dark text-[#111418] dark:text-white antialiased`}
+        className={`${manrope.variable} bg-[#05070a] text-white antialiased overflow-x-clip`}
         style={{ colorScheme: "dark" }}
       >
         <a href="#main-content" className="skip-link">

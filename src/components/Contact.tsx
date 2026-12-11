@@ -61,13 +61,13 @@ export default function Contact() {
 
   return (
     <section className="grid grid-cols-1 md:grid-cols-2 gap-4" id="contact" aria-labelledby="contact-heading">
-      <div className="bg-white dark:bg-[#1a242f] border border-[#e5e7eb] dark:border-[#283039] rounded-xl p-8 space-y-6">
-        <h2 id="contact-heading" className="text-4xl font-extrabold leading-tight">
+      <div className="bg-[#0b1017] border border-white/10 rounded-3xl p-8 md:p-10 space-y-6">
+        <h2 id="contact-heading" className="text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
           Let&apos;s build
           <br />
-          <span className="text-primary">something great</span> together.
+          <span className="gradient-text">something great</span> together.
         </h2>
-        <p className="text-[#4a5568] dark:text-[#9dabb9]">
+        <p className="text-white/60">
           I&apos;m currently accepting new projects and consulting
           opportunities. Reach out via the form or my social handles.
         </p>
@@ -96,7 +96,7 @@ export default function Contact() {
           </div>
         </div>
       </div>
-      <div className="bg-white dark:bg-[#1a242f] border border-[#e5e7eb] dark:border-[#283039] rounded-xl p-8">
+      <div className="bg-[#0b1017] border border-white/10 rounded-3xl p-8 md:p-10">
         <form className="space-y-4" onSubmit={handleSubmit}>
           {/* Honeypot field (hidden) */}
           <div className="hidden" aria-hidden="true">
@@ -105,7 +105,7 @@ export default function Contact() {
             </label>
             <input
               id="contact-company"
-              className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="w-full bg-white/5 border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               name="company"
               tabIndex={-1}
               autoComplete="off"
@@ -120,7 +120,7 @@ export default function Contact() {
               </label>
               <input
                 id="contact-name"
-                className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="w-full bg-white/5 border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 placeholder="John Doe…"
                 type="text"
                 name="name"
@@ -134,7 +134,7 @@ export default function Contact() {
               </label>
               <input
                 id="contact-email"
-                className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="w-full bg-white/5 border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 placeholder="john@example.com…"
                 type="email"
                 name="email"
@@ -149,7 +149,7 @@ export default function Contact() {
             </label>
             <select
               id="contact-subject"
-              className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="w-full bg-white/5 border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               name="subject"
               defaultValue={CONTACT_SUBJECT_OPTIONS[0]}
               required
@@ -167,7 +167,7 @@ export default function Contact() {
             </label>
             <textarea
               id="contact-message"
-              className="w-full bg-background-light dark:bg-[#283039] border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="w-full bg-white/5 border-none rounded-lg p-3 text-sm focus:ring-2 focus:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               placeholder="How can I help you?…"
               rows={4}
               name="message"
@@ -200,7 +200,7 @@ export default function Contact() {
           ) : null}
 
           <button
-            className="w-full bg-primary text-white font-bold py-3 rounded-lg hover:bg-primary/90 transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="w-full bg-white text-black font-bold py-3.5 rounded-full hover:scale-[1.02] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             type="submit"
             disabled={isSubmitting}
           >

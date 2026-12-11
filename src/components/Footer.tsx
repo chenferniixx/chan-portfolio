@@ -2,10 +2,10 @@ import { SOCIAL_LINKS } from "@/constants/site";
 
 export default function Footer() {
   return (
-    <footer className="max-w-[1200px] mx-auto px-6 py-12 border-t border-[#e5e7eb] dark:border-[#283039] mt-20">
+    <footer className="max-w-[1200px] mx-auto px-6 py-12 border-t border-white/10 mt-12">
       <div className="flex flex-col md:flex-row justify-between items-center gap-6">
         <p className="text-sm text-[#9dabb9]">
-          © 2026 Chan.Dev — Designed with Passion.
+          © 2026 Chan.Dev — Open source, built with Next.js.
         </p>
         <div className="flex gap-6">
           {SOCIAL_LINKS.map((link) => (

@@ -49,3 +49,6 @@ export const PROJECTS: Project[] = [
     url: "https://falling-block-game-six.vercel.app/",
   },
 ];
+
+export const REPO_URL = "https://github.com/chenferniixx/chan-portfolio";
+export const CLONE_COMMAND = `git clone ${REPO_URL}.git`;
