@@ -64,6 +64,14 @@ Open <http://localhost:3000>.
 2. Set `SENDGRID_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (see `.env.example`).
 3. On Vercel, add the same variables under *Settings → Environment Variables*.
 
-## License
+## License & credit
 
-Released under the [MIT License](LICENSE) — fork it, learn from it, make it yours. A star or shout-out is appreciated.
+Released under the [MIT License with Attribution](LICENSE). You're welcome to fork it, learn from it and
+build on it — if you publish a site derived from this project, please keep a visible credit
+(for example in your footer):
+
+```html
+Design &amp; code by <a href="https://github.com/chenferniixx/chan-portfolio">Chan Boonpituck</a>
+```
+
+A star on the repo is always appreciated ⭐
